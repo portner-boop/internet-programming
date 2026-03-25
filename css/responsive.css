@@ -1,0 +1,80 @@
+@media (max-width: 900px) {
+    .header-inner {
+        padding: 12px;
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    nav.site-nav {
+        position: relative;
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    nav.site-nav ul {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 52px;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 8px;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        min-width: 220px;
+    }
+
+    #nav-toggle:checked ~ nav.site-nav ul {
+        display: flex;
+    }
+
+    nav.site-nav ul li {
+        width: 100%;
+    }
+
+    nav.site-nav ul a,
+    .submenu-label {
+        color: #111;
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    .nav-item .dropdown {
+        position: relative;
+        top: 0;
+        left: 0;
+        box-shadow: none;
+        padding: 0;
+        margin-top: 6px;
+        border-radius: 8px;
+        background: #f8fafc;
+    }
+}
+
+@media (max-width: 700px) {
+    .brand .title {
+        font-size: 16px;
+    }
+
+    .header-inner {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .two-col {
+        flex-direction: column;
+    }
+
+    .card-row {
+        flex-direction: column;
+    }
+
+    main.site-main {
+        margin: 12px;
+    }
+}

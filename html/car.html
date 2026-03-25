@@ -4,31 +4,96 @@
 <head>
     <meta charset="UTF-8">
     <title>Car Details - AutoMarket</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
-    <section>
-        <h1>BMW 5 Series 2019</h1>
-    <section>
-        <h2>Specifications</h2>
-        <p>Year: 2019</p>
-        <p>Engine: 2.0L Petrol</p>
-        <p>Transmission: Automatic</p>
-        <p>Mileage: 54,000 km</p>
-    </section>
-    <section>
-        <h2>Condition Description</h2>
-        <p>Vehicle in excellent condition. No accidents. Full service history available.</p>
-    </section>
-    <section>
-        <h2>Seller Information</h2>
-        <p>Name: Damir Magdeev</p>
-        <p>Location: Russia Ulaynovsk</p>
-    </section>
-    <button class="button success">Contact Seller</button>
-    <br>
-    <a href="catalog.html">← Back to Catalog</a>
 
+<body>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <img src="../resources/icons/logo.svg" alt="AutoMarket" class="logo">
+                    <div>
+                        <div class="title">AutoMarket</div>
+                        <div class="tag">European car marketplace</div>
+                    </div>
+                </div>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+                <label for="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</label>
+                <nav class="site-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li class="nav-item">
+                            <input type="checkbox" id="catalog-toggle" class="submenu-toggle">
+                            <label for="catalog-toggle" class="submenu-label">Catalog</label>
+                            <div class="dropdown">
+                                <a href="catalog.html">All Cars</a>
+                                <a href="add.html">Sell Your Car</a>
+                            </div>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="site-main">
+            <section class="card">
+                <h1>BMW 5 Series 2019</h1>
+            </section>
+            <section class="card two-col">
+                <div class="col">
+                    <div class="div-same-size"><img src="../resources/bmw.jpg" alt="BMW"></div>
+                </div>
+                <div class="col">
+                    <h2>Specifications</h2>
+                    <p>Year: 2019</p>
+                    <p>Engine: 2.0L Petrol</p>
+                    <p>Transmission: Automatic</p>
+                    <p>Mileage: 54,000 km</p>
+                </div>
+            </section>
+            <section class="card">
+                <h2>Condition Description</h2>
+                <p>Vehicle in excellent condition. No accidents. Full service history available.</p>
+            </section>
+            <section class="card">
+                <h2>Seller Information</h2>
+                <p>Name: Damir Magdeev</p>
+                <p>Location: Russia Ulaynovsk</p>
+                <button class="button success">Contact Seller</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="inner">
+                <div class="col">
+                    <strong>AutoMarket</strong>
+                    <p class="muted">Modern European car marketplace</p>
+                    <p class="muted">Mon-Fri: 09:00–18:00</p>
+                </div>
+                <div class="col">
+                    <strong>Contacts</strong>
+                    <p class="muted">Email: damirmagdeev1054@gmail.com</p>
+                    <p class="muted">Phone: +8 987 633 07 05</p>
+                    <p class="muted">Address: Ulyanovsk, Russia</p>
+                </div>
+                <div class="col">
+                    <strong>Follow Us</strong>
+                    <div class="socials">
+                        <a href="#"><img src="../resources/icons/facebook.svg" alt="facebook"></a>
+                        <a href="#"><img src="../resources/icons/instagram.svg" alt="instagram"></a>
+                        <a href="#"><img src="../resources/icons/twitter.svg" alt="twitter"></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
 </body>
 
 </html>

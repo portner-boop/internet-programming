@@ -4,31 +4,95 @@
 <head>
     <meta charset="UTF-8">
     <title>Add Listing – AutoMarket</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 </head>
 
 <body>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <img src="../resources/icons/logo.svg" alt="AutoMarket" class="logo">
+                    <div>
+                        <div class="title">AutoMarket</div>
+                        <div class="tag">European car marketplace</div>
+                    </div>
+                </div>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+                <label for="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</label>
+                <nav class="site-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li class="nav-item">
+                            <input type="checkbox" id="catalog-toggle" class="submenu-toggle">
+                            <label for="catalog-toggle" class="submenu-label">Catalog</label>
+                            <div class="dropdown">
+                                <a href="catalog.html">All Cars</a>
+                                <a href="add.html">Sell Your Car</a>
+                            </div>
+                        </li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
 
-    <section>
-        <h1>Add New Vehicle</h1>
-        <input type="text" placeholder="Brand">
-        <input type="text" placeholder="Model">
-        <input type="number" placeholder="Year">
-        <input type="number" placeholder="Price">
-        <input type="number" placeholder="Mileage">
-        <textarea rows="5" placeholder="Vehicle Description"></textarea>
-        <h3>Upload Photos</h3>
-        <input type="file">
-        <h3>Seller Contact Information</h3>
-        <input type="text" placeholder="Your Name">
-        <input type="email" placeholder="Email">
-        <input type="text" placeholder="Phone Number">
-        <br>
-        <button class="button success">Publish Listing</button>
-    </section>
+        <main class="site-main">
+            <section class="card">
+                <h1>Add New Vehicle</h1>
+                <div class="two-col">
+                    <div class="col">
+                        <input type="text" placeholder="Brand">
+                        <input type="text" placeholder="Model">
+                        <input type="number" placeholder="Year">
+                        <input type="number" placeholder="Price">
+                        <input type="number" placeholder="Mileage">
+                    </div>
+                    <div class="col">
+                        <textarea rows="8" placeholder="Vehicle Description"></textarea>
+                        <h3>Upload Photos</h3>
+                        <input type="file" multiple>
+                    </div>
+                </div>
+                <h3>Seller Contact Information</h3>
+                <div class="two-col">
+                    <div class="col"><input type="text" placeholder="Your Name"></div>
+                    <div class="col"><input type="email" placeholder="Email"></div>
+                </div>
+                <input type="text" placeholder="Phone Number">
+                <button class="button success">Publish Listing</button>
+            </section>
+        </main>
 
-    <a href="index.html">← Back to Home</a>
-
+        <footer class="footer">
+            <div class="inner">
+                <div class="col">
+                    <strong>AutoMarket</strong>
+                    <p class="muted">Modern European car marketplace</p>
+                    <p class="muted">Mon-Fri: 09:00–18:00</p>
+                </div>
+                <div class="col">
+                    <strong>Contacts</strong>
+                    <p class="muted">Email: damirmagdeev1054@gmail.com</p>
+                    <p class="muted">Phone: +8 987 633 07 05</p>
+                    <p class="muted">Address: Ulyanovsk, Russia</p>
+                </div>
+                <div class="col">
+                    <strong>Follow Us</strong>
+                    <div class="socials">
+                        <a href="#"><img src="../resources/icons/facebook.svg" alt="facebook"></a>
+                        <a href="#"><img src="../resources/icons/instagram.svg" alt="instagram"></a>
+                        <a href="#"><img src="../resources/icons/twitter.svg" alt="twitter"></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
 </body>
 
 </html>
