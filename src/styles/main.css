@@ -1,0 +1,89 @@
+:root {
+  --site-hero-start: #0f172a;
+  --site-hero-end: #123f6b;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(13, 110, 253, 0.1), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #edf2f7 100%);
+}
+
+.site-header {
+  background: linear-gradient(90deg, var(--site-hero-start), var(--site-hero-end));
+}
+
+.brand-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.hero-panel {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(18, 63, 107, 0.92)),
+    url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400"%3E%3Ccircle cx="120" cy="80" r="80" fill="rgba(255,255,255,0.06)"/%3E%3Ccircle cx="680" cy="330" r="140" fill="rgba(255,255,255,0.05)"/%3E%3Cpath d="M0 300 C180 260, 280 350, 430 290 S 680 240, 800 280 L800 400 L0 400 Z" fill="rgba(255,255,255,0.06)"/%3E%3C/svg%3E');
+  background-size: cover;
+}
+
+.listing-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 7.5rem;
+}
+
+.listing-image-detail {
+  max-height: 24rem;
+}
+
+.section-title {
+  letter-spacing: 0.02em;
+}
+
+.soft-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.08);
+}
+
+.soft-card .card-body {
+  padding: 1rem;
+}
+
+.feature-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.listing-card .card-body {
+  padding: 0.9rem;
+}
+
+.listing-media {
+  min-height: 9rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.listing-card .card-title {
+  font-size: 1rem;
+}
+
+.listing-card .badge {
+  font-size: 0.75rem;
+}
+
+.listing-card .card-text,
+.listing-card .small {
+  font-size: 0.875rem;
+}
+
+[data-action='delete'] {
+  white-space: nowrap;
+}

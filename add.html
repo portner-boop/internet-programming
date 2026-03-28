@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoMarket | Добавить объявление</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <div class="d-flex flex-column min-vh-100">
+      <header class="site-header navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container py-2">
+          <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="./index.html">
+            <span class="badge text-bg-light text-primary rounded-pill p-2">
+              <i class="bi bi-speedometer2 fs-5"></i>
+            </span>
+            <span>AutoMarket</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Переключить меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <nav class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="./index.html"><i class="bi bi-house-door me-1"></i>Главная</a></li>
+              <li class="nav-item"><a class="nav-link" href="./catalog.html"><i class="bi bi-grid-1x2 me-1"></i>Каталог</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="./add.html"><i class="bi bi-plus-circle me-1"></i>Добавить</a></li>
+              <li class="nav-item"><a class="nav-link" href="./about.html"><i class="bi bi-info-circle me-1"></i>О нас</a></li>
+              <li class="nav-item"><a class="nav-link" href="./profile.html"><i class="bi bi-person-circle me-1"></i>Профиль</a></li>
+              <li class="nav-item"><a class="nav-link" href="./login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Вход</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container py-4 py-lg-5 flex-grow-1">
+        <section class="row g-4 mb-4">
+          <div class="col-12 col-lg-5">
+            <div class="card soft-card border-0 h-100">
+              <div class="card-body">
+                <p class="text-uppercase text-secondary small fw-semibold mb-1">Форма</p>
+                <h1 class="h3 mb-3" data-form-title>Добавить объявление</h1>
+                <p class="text-secondary" data-form-description>Заполните поля и разместите автомобиль в каталоге.</p>
+                <div class="alert alert-info mb-0" data-form-info>Заполните обязательные поля, чтобы объявление было добавлено.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <form class="card soft-card border-0 needs-validation" data-listing-form novalidate>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="brand" class="form-label">Марка</label>
+                    <input id="brand" name="brand" class="form-control" type="text" required minlength="2" placeholder="BMW" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="model" class="form-label">Модель</label>
+                    <input id="model" name="model" class="form-control" type="text" required minlength="2" placeholder="5 Series" />
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label for="year" class="form-label">Год</label>
+                    <input id="year" name="year" class="form-control" type="number" min="1990" max="2031" required placeholder="2019" />
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label for="price" class="form-label">Цена, ₽</label>
+                    <input id="price" name="price" class="form-control" type="number" min="1" required placeholder="3100000" />
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label for="mileage" class="form-label">Пробег, км</label>
+                    <input id="mileage" name="mileage" class="form-control" type="number" min="0" required placeholder="54000" />
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label for="fuel" class="form-label">Топливо</label>
+                    <select id="fuel" name="fuel" class="form-select" required>
+                      <option value="Бензин">Бензин</option>
+                      <option value="Дизель">Дизель</option>
+                      <option value="Гибрид">Гибрид</option>
+                      <option value="Электро">Электро</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="categoryId" class="form-label">Категория</label>
+                    <select id="categoryId" name="categoryId" class="form-select" required></select>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="imageUrl" class="form-label">URL изображения</label>
+                    <input id="imageUrl" name="imageUrl" class="form-control" type="text" required placeholder="/resources/bmw-1.jpg" />
+                  </div>
+                  <div class="col-12">
+                    <label for="description" class="form-label">Описание</label>
+                    <textarea id="description" name="description" class="form-control" rows="4" required minlength="20" placeholder="Опишите состояние и особенности автомобиля"></textarea>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="sellerName" class="form-label">Имя продавца</label>
+                    <input id="sellerName" name="sellerName" class="form-control" type="text" required placeholder="Дамир" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="phone" class="form-label">Телефон</label>
+                    <input id="phone" name="phone" class="form-control" type="tel" required placeholder="+7 999 123-45-67" />
+                  </div>
+                  <div class="col-12">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" name="email" class="form-control" type="email" required placeholder="seller@example.com" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="city" class="form-label">Город</label>
+                    <input id="city" name="city" class="form-control" type="text" required placeholder="Самара, Россия" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="engine" class="form-label">Двигатель</label>
+                    <input id="engine" name="engine" class="form-control" type="text" required placeholder="2.0D" />
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="transmission" class="form-label">Коробка</label>
+                    <input id="transmission" name="transmission" class="form-control" type="text" required placeholder="Автомат" />
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="drive" class="form-label">Привод</label>
+                    <input id="drive" name="drive" class="form-control" type="text" required placeholder="Задний" />
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="condition" class="form-label">Состояние</label>
+                    <input id="condition" name="condition" class="form-control" type="text" required placeholder="Отличное" />
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-plus-circle me-1"></i><span data-submit-label>Создать карточку</span>
+                  </button>
+                  <button class="btn btn-outline-secondary" type="reset">Очистить форму</button>
+                </div>
+                <div class="alert alert-success mt-3 mb-0" data-form-feedback hidden></div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 class="h4 mb-0">Объявления в каталоге</h2>
+            <span class="text-secondary small">Новые элементы появятся сверху списка</span>
+          </div>
+          <div class="row g-4" data-listings-grid></div>
+        </section>
+      </main>
+
+      <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-12 col-md-4">
+              <h2 class="h5">AutoMarket</h2>
+              <p class="text-white-50 mb-0">Разместите автомобиль и получите отклики от покупателей.</p>
+            </div>
+            <div class="col-12 col-md-4">
+              <h2 class="h5">Контакты</h2>
+              <ul class="list-unstyled text-white-50 mb-0">
+                <li><i class="bi bi-envelope me-2"></i>damirmagdeev1054@gmail.com</li>
+                <li><i class="bi bi-telephone me-2"></i>+8 987 633 07 05</li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-4 footer-links">
+              <h2 class="h5">Навигация</h2>
+              <div class="d-flex flex-column gap-1">
+                <a class="link-light link-opacity-75-hover" href="./catalog.html">Каталог</a>
+                <a class="link-light link-opacity-75-hover" href="./about.html">О нас</a>
+                <a class="link-light link-opacity-75-hover" href="./profile.html">Профиль</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

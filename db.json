@@ -1,0 +1,112 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "slug": "business",
+      "label": "Бизнес-класс"
+    },
+    {
+      "id": "2",
+      "slug": "premium",
+      "label": "Премиум"
+    },
+    {
+      "id": "3",
+      "slug": "family",
+      "label": "Семейный"
+    }
+  ],
+  "sellers": [
+    {
+      "id": "1",
+      "name": "AutoMarket",
+      "phone": "+8 987 633 07 05",
+      "email": "damirmagdeev1054@gmail.com",
+      "city": "Ульяновск, Россия"
+    },
+    {
+      "id": "2",
+      "name": "Дамир Магдеев",
+      "phone": "+8 999 123 45 67",
+      "email": "seller@example.com",
+      "city": "Самара, Россия"
+    },
+    {
+      "id": "31a1",
+      "name": "sdafasdf",
+      "phone": "adsfasdfasdf",
+      "email": "damirmagdeev1054@gmail.com",
+      "city": "fasdfasdfasd"
+    }
+  ],
+  "cars": [
+    {
+      "id": "1",
+      "brand": "Mercedes-Benz",
+      "model": "C-Class",
+      "year": 2018,
+      "price": 2500000,
+      "mileage": 70000,
+      "fuel": "Бензин",
+      "imageUrl": "/resources/mercedes.jpg",
+      "description": "Комфортный седан с сервисной историей и аккуратным салоном.",
+      "engine": "2.0L Turbo",
+      "transmission": "Автомат",
+      "drive": "Задний",
+      "condition": "Хорошее",
+      "sellerId": 1,
+      "categoryId": 2
+    },
+    {
+      "id": "2",
+      "brand": "Toyota",
+      "model": "Corolla",
+      "year": 2021,
+      "price": 1800000,
+      "mileage": 30000,
+      "fuel": "Гибрид",
+      "imageUrl": "/resources/taoyta.jpg",
+      "description": "Надёжный городской автомобиль с низким расходом топлива.",
+      "engine": "1.8 Hybrid",
+      "transmission": "Вариатор",
+      "drive": "Передний",
+      "condition": "Отличное",
+      "sellerId": 1,
+      "categoryId": 3
+    },
+    {
+      "id": "3",
+      "brand": "BMW",
+      "model": "5 Series",
+      "year": 2019,
+      "price": 3100000,
+      "mileage": 54000,
+      "fuel": "Дизель",
+      "imageUrl": "/resources/bmw-1.jpg",
+      "description": "Сбалансированный седан для города и дальних поездок.",
+      "engine": "2.0D",
+      "transmission": "Автомат",
+      "drive": "Задний",
+      "condition": "Отличное",
+      "sellerId": 2,
+      "categoryId": 1
+    },
+    {
+      "id": "0cab",
+      "brand": "фывафыв",
+      "model": "афывафы",
+      "year": 2002,
+      "price": 500,
+      "mileage": 3241234,
+      "fuel": "Бензин",
+      "categoryId": 1,
+      "imageUrl": "/resources/bmw-1.jpg",
+      "description": "asdfasdfsdafasdfasdf",
+      "engine": "asdfasdfasdf",
+      "transmission": "asdfasdf",
+      "drive": "asdfasdf",
+      "condition": "fasdfasdf",
+      "sellerId": "31a1"
+    }
+  ]
+}

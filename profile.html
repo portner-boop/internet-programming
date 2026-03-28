@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoMarket | Профиль</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <div class="d-flex flex-column min-vh-100">
+      <header class="site-header navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container py-2">
+          <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="./index.html">
+            <span class="badge text-bg-light text-primary rounded-pill p-2">
+              <i class="bi bi-speedometer2 fs-5"></i>
+            </span>
+            <span>AutoMarket</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Переключить меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <nav class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="./index.html"><i class="bi bi-house-door me-1"></i>Главная</a></li>
+              <li class="nav-item"><a class="nav-link" href="./catalog.html"><i class="bi bi-grid-1x2 me-1"></i>Каталог</a></li>
+              <li class="nav-item"><a class="nav-link" href="./add.html"><i class="bi bi-plus-circle me-1"></i>Добавить</a></li>
+              <li class="nav-item"><a class="nav-link" href="./about.html"><i class="bi bi-info-circle me-1"></i>О нас</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="./profile.html"><i class="bi bi-person-circle me-1"></i>Профиль</a></li>
+              <li class="nav-item"><a class="nav-link" href="./login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Вход</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container py-4 py-lg-5 flex-grow-1">
+        <section class="row g-4 mb-4">
+          <div class="col-12 col-lg-4">
+            <div class="card soft-card border-0 h-100">
+              <div class="card-body text-center">
+                <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 5rem; height: 5rem;">
+                  <i class="bi bi-person-circle fs-1"></i>
+                </div>
+                <h1 class="h3 mb-1">Damir Magdeev</h1>
+                <p class="text-secondary mb-0">Активный пользователь AutoMarket</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-8">
+            <div class="row g-3">
+              <div class="col-6 col-lg-3">
+                <div class="card soft-card border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-car-front text-primary fs-3"></i>
+                    <p class="text-secondary small mb-1 mt-2">Объявления</p>
+                    <h2 class="h3 mb-0">12</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="card soft-card border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-bookmark-star text-primary fs-3"></i>
+                    <p class="text-secondary small mb-1 mt-2">Избранное</p>
+                    <h2 class="h3 mb-0">7</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="card soft-card border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-chat-dots text-primary fs-3"></i>
+                    <p class="text-secondary small mb-1 mt-2">Сообщения</p>
+                    <h2 class="h3 mb-0">24</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="card soft-card border-0 h-100">
+                  <div class="card-body">
+                    <i class="bi bi-star-fill text-primary fs-3"></i>
+                    <p class="text-secondary small mb-1 mt-2">Рейтинг</p>
+                    <h2 class="h3 mb-0">4.9</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="row g-4">
+          <div class="col-12 col-lg-7">
+            <div class="card soft-card border-0 h-100">
+              <div class="card-body">
+                <h2 class="h4 mb-3">Активные объявления</h2>
+                <div class="list-group">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>BMW 5 Series 2019</span>
+                    <span class="badge text-bg-success">Активно</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Audi A4 2017</span>
+                    <span class="badge text-bg-warning">На модерации</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card soft-card border-0 h-100">
+              <div class="card-body">
+                <h2 class="h4 mb-3">Настройки</h2>
+                <p class="text-secondary">Управляйте своим профилем и объявлениями в одном месте.</p>
+                <button class="btn btn-outline-primary" type="button">
+                  <i class="bi bi-pencil-square me-1"></i>Редактировать профиль
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-12 col-md-4">
+              <h2 class="h5">AutoMarket</h2>
+              <p class="text-white-50 mb-0">Управляйте объявлениями и сообщениями в личном кабинете.</p>
+            </div>
+            <div class="col-12 col-md-4">
+              <h2 class="h5">Контакты</h2>
+              <ul class="list-unstyled text-white-50 mb-0">
+                <li><i class="bi bi-envelope me-2"></i>damirmagdeev1054@gmail.com</li>
+                <li><i class="bi bi-telephone me-2"></i>+8 987 633 07 05</li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-4 footer-links">
+              <h2 class="h5">Навигация</h2>
+              <div class="d-flex flex-column gap-1">
+                <a class="link-light link-opacity-75-hover" href="./index.html">Главная</a>
+                <a class="link-light link-opacity-75-hover" href="./catalog.html">Каталог</a>
+                <a class="link-light link-opacity-75-hover" href="./add.html">Добавить объявление</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

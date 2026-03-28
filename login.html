@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoMarket | Вход</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <div class="d-flex flex-column min-vh-100">
+      <header class="site-header navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container py-2">
+          <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="./index.html">
+            <span class="badge text-bg-light text-primary rounded-pill p-2">
+              <i class="bi bi-speedometer2 fs-5"></i>
+            </span>
+            <span>AutoMarket</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Переключить меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <nav class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="./index.html"><i class="bi bi-house-door me-1"></i>Главная</a></li>
+              <li class="nav-item"><a class="nav-link" href="./catalog.html"><i class="bi bi-grid-1x2 me-1"></i>Каталог</a></li>
+              <li class="nav-item"><a class="nav-link" href="./add.html"><i class="bi bi-plus-circle me-1"></i>Добавить</a></li>
+              <li class="nav-item"><a class="nav-link" href="./about.html"><i class="bi bi-info-circle me-1"></i>О нас</a></li>
+              <li class="nav-item"><a class="nav-link" href="./profile.html"><i class="bi bi-person-circle me-1"></i>Профиль</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="./login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Вход</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container py-4 py-lg-5 flex-grow-1">
+        <section class="row justify-content-center">
+          <div class="col-12 col-md-8 col-lg-5">
+            <div class="card soft-card border-0">
+              <div class="card-body p-4 p-lg-5">
+                <p class="text-uppercase text-secondary small fw-semibold mb-1">Авторизация</p>
+                <h1 class="h3 mb-4">Вход в аккаунт</h1>
+                <form class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label for="username" class="form-label">Логин</label>
+                    <input id="username" class="form-control" type="text" required minlength="3" />
+                    <div class="invalid-feedback">Введите логин.</div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="password" class="form-label">Пароль</label>
+                    <input id="password" class="form-control" type="password" required minlength="6" />
+                    <div class="invalid-feedback">Пароль должен содержать минимум 6 символов.</div>
+                  </div>
+                  <button class="btn btn-primary w-100" type="submit">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Войти
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-12 col-md-4">
+              <h2 class="h5">AutoMarket</h2>
+              <p class="text-white-50 mb-0">Войдите, чтобы управлять своими объявлениями.</p>
+            </div>
+            <div class="col-12 col-md-4">
+              <h2 class="h5">Контакты</h2>
+              <ul class="list-unstyled text-white-50 mb-0">
+                <li><i class="bi bi-envelope me-2"></i>damirmagdeev1054@gmail.com</li>
+                <li><i class="bi bi-telephone me-2"></i>+8 987 633 07 05</li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-4 footer-links">
+              <h2 class="h5">Навигация</h2>
+              <div class="d-flex flex-column gap-1">
+                <a class="link-light link-opacity-75-hover" href="./index.html">Главная</a>
+                <a class="link-light link-opacity-75-hover" href="./catalog.html">Каталог</a>
+                <a class="link-light link-opacity-75-hover" href="./add.html">Добавить объявление</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
