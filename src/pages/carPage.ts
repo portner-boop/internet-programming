@@ -1,16 +1,10 @@
 import { deleteCarById, getCarDetails } from '../services/carService';
 import { renderCarDetails, renderCarMessage } from '../templates/carTemplates';
+import type { EntityId } from '../types/entities';
 import { getElement } from '../ui/dom';
 
-function getCarId(): number | null {
-  const rawId = new URLSearchParams(window.location.search).get('id');
-  const parsedId = rawId ? Number(rawId) : null;
-
-  if (!parsedId || !Number.isFinite(parsedId)) {
-    return null;
-  }
-
-  return parsedId;
+function getCarId(): EntityId | null {
+  return new URLSearchParams(window.location.search).get('id');
 }
 
 export async function initCarPage(): Promise<void> {

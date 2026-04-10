@@ -1,10 +1,18 @@
 import { createCar, getCarById, getCars, removeCar, updateCar } from '../api/repositories/carRepository';
 import { getCategories } from '../api/repositories/categoryRepository';
 import { createSeller, getSellers, updateSeller } from '../api/repositories/sellerRepository';
-import type { Car, CarDetails, CarFormValues, Category, Seller } from '../types/entities';
+import type { Car, CarDetails, CarFormValues, Category, EntityId, Seller } from '../types/entities';
 
 function normalizeValue(value: string): string {
   return value.trim().toLowerCase();
+}
+
+function normalizeId(id: EntityId): string {
+  return String(id);
+}
+
+function isSameId(left: EntityId, right: EntityId): boolean {
+  return normalizeId(left) === normalizeId(right);
 }
 
 function toSellerPayload(formValues: CarFormValues): Omit<Seller, 'id'> {
@@ -16,7 +24,7 @@ function toSellerPayload(formValues: CarFormValues): Omit<Seller, 'id'> {
   };
 }
 
-function toCarPayload(formValues: CarFormValues, sellerId: number): Omit<Car, 'id'> {
+function toCarPayload(formValues: CarFormValues, sellerId: EntityId): Omit<Car, 'id'> {
   return {
     brand: formValues.brand.trim(),
     model: formValues.model.trim(),
@@ -38,8 +46,8 @@ function toCarPayload(formValues: CarFormValues, sellerId: number): Omit<Car, 'i
 function joinCars(cars: Car[], sellers: Seller[], categories: Category[]): CarDetails[] {
   return cars
     .map((car) => {
-      const seller = sellers.find((item) => item.id === car.sellerId);
-      const category = categories.find((item) => item.id === car.categoryId);
+      const seller = sellers.find((item) => isSameId(item.id, car.sellerId));
+      const category = categories.find((item) => isSameId(item.id, car.categoryId));
 
       if (!seller || !category) {
         return null;
@@ -78,10 +86,12 @@ async function resolveSellerForCreate(formValues: CarFormValues): Promise<Seller
   return createSeller(sellerPayload);
 }
 
-async function resolveSellerForUpdate(carId: number, currentSellerId: number, formValues: CarFormValues): Promise<Seller> {
+async function resolveSellerForUpdate(carId: EntityId, currentSellerId: EntityId, formValues: CarFormValues): Promise<Seller> {
   const sellerPayload = toSellerPayload(formValues);
   const [cars, sellers] = await Promise.all([getCars(), getSellers()]);
-  const sellerUsageCount = cars.filter((car) => car.sellerId === currentSellerId && car.id !== carId).length;
+  const sellerUsageCount = cars.filter(
+    (car) => isSameId(car.sellerId, currentSellerId) && !isSameId(car.id, carId),
+  ).length;
   const existingDuplicate = sellers.find(
     (seller) =>
       normalizeValue(seller.email) === normalizeValue(sellerPayload.email) &&
@@ -115,10 +125,10 @@ export async function getCatalogData(): Promise<{ cars: CarDetails[]; categories
   };
 }
 
-export async function getCarDetails(id: number): Promise<CarDetails> {
+export async function getCarDetails(id: EntityId): Promise<CarDetails> {
   const [car, sellers, categories] = await Promise.all([getCarById(id), getSellers(), getCategories()]);
-  const seller = sellers.find((item) => item.id === car.sellerId);
-  const category = categories.find((item) => item.id === car.categoryId);
+  const seller = sellers.find((item) => isSameId(item.id, car.sellerId));
+  const category = categories.find((item) => isSameId(item.id, car.categoryId));
 
   if (!seller || !category) {
     throw new Error('Не удалось собрать полные данные по автомобилю.');
@@ -136,12 +146,12 @@ export async function createCarFromForm(formValues: CarFormValues): Promise<Car>
   return createCar(toCarPayload(formValues, seller.id));
 }
 
-export async function updateCarFromForm(carId: number, currentSellerId: number, formValues: CarFormValues): Promise<Car> {
+export async function updateCarFromForm(carId: EntityId, currentSellerId: EntityId, formValues: CarFormValues): Promise<Car> {
   const seller = await resolveSellerForUpdate(carId, currentSellerId, formValues);
   return updateCar(carId, toCarPayload(formValues, seller.id));
 }
 
-export function deleteCarById(id: number): Promise<void> {
+export function deleteCarById(id: EntityId): Promise<void> {
   return removeCar(id);
 }
 

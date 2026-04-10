@@ -37,6 +37,13 @@
       "phone": "adsfasdfasdf",
       "email": "damirmagdeev1054@gmail.com",
       "city": "fasdfasdfasd"
+    },
+    {
+      "id": "63c9",
+      "name": "фывафывафы",
+      "phone": "+7 (987) 633-07-05",
+      "email": "damirmagdeev1054@gmail.com",
+      "city": "йцукйцук"
     }
   ],
   "cars": [
@@ -107,6 +114,40 @@
       "drive": "asdfasdf",
       "condition": "fasdfasdf",
       "sellerId": "31a1"
+    },
+    {
+      "id": "d8eb",
+      "brand": "б ь бь ьб бь",
+      "model": "вфыафывафыв",
+      "year": 2020,
+      "price": 34134,
+      "mileage": 12341234,
+      "fuel": "Бензин",
+      "categoryId": 1,
+      "imageUrl": "/resources/bmw-1.jpg",
+      "description": "asdfasdfasdfasdfasdfasdfasdf",
+      "engine": "asdfasdf",
+      "transmission": "asdfasdfas",
+      "drive": "asdfasdf",
+      "condition": "asdfasdf",
+      "sellerId": "63c9"
+    },
+    {
+      "id": "7191",
+      "brand": "уафываыфв",
+      "model": "фывафы",
+      "year": 2020,
+      "price": 12424,
+      "mileage": 1234,
+      "fuel": "Бензин",
+      "categoryId": 1,
+      "imageUrl": "/resources/bmw-1.jpg",
+      "description": "111111111111111111111111111",
+      "engine": "йцукйцук",
+      "transmission": "йцукйцу",
+      "drive": "йцукйц",
+      "condition": "йцукй",
+      "sellerId": "63c9"
     }
   ]
 }

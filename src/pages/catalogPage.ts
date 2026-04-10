@@ -1,6 +1,6 @@
 import { deleteCarById, getCatalogData } from '../services/carService';
 import { renderCatalogCards } from '../templates/catalogTemplates';
-import type { CarDetails } from '../types/entities';
+import type { CarDetails, EntityId } from '../types/entities';
 import { getElement, setAlert } from '../ui/dom';
 
 interface Filters {
@@ -19,6 +19,14 @@ function applyFilters(cars: CarDetails[], filters: Filters): CarDetails[] {
 
     return matchesBrand && matchesYear && matchesPrice;
   });
+}
+
+function isSameId(left: EntityId, right: EntityId): boolean {
+  return String(left) === String(right);
+}
+
+function sortCars(cars: CarDetails[]): CarDetails[] {
+  return cars.slice().sort((left, right) => String(right.id).localeCompare(String(left.id), 'ru'));
 }
 
 export async function initCatalogPage(): Promise<void> {
@@ -47,7 +55,7 @@ export async function initCatalogPage(): Promise<void> {
 
   try {
     const data = await getCatalogData();
-    cars = data.cars.slice().sort((left, right) => right.id - left.id);
+    cars = sortCars(data.cars);
     render();
   } catch (error) {
     setAlert(feedback, error instanceof Error ? error.message : 'Не удалось загрузить каталог.', 'danger');
@@ -72,9 +80,9 @@ export async function initCatalogPage(): Promise<void> {
       return;
     }
 
-    const carId = Number(button.dataset.id);
+    const carId = button.dataset.id;
 
-    if (!Number.isFinite(carId)) {
+    if (!carId) {
       return;
     }
 
@@ -88,7 +96,7 @@ export async function initCatalogPage(): Promise<void> {
 
     try {
       await deleteCarById(carId);
-      cars = cars.filter((car) => car.id !== carId);
+      cars = cars.filter((car) => !isSameId(car.id, carId));
       render();
       setAlert(feedback, 'Объявление удалено.', 'success');
     } catch (error) {

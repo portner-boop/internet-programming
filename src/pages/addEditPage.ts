@@ -1,17 +1,18 @@
 import { getCarDetails, getCatalogData, getCategoryList, createCarFromForm, updateCarFromForm } from '../services/carService';
 import { renderCatalogCards, renderCategoryOptions } from '../templates/catalogTemplates';
-import type { CarFormValues } from '../types/entities';
+import type { CarDetails, CarFormValues, EntityId } from '../types/entities';
 import { clearAlert, getElement, setAlert } from '../ui/dom';
 
-function getFormMode(): { carId: number | null; isEdit: boolean } {
-  const params = new URLSearchParams(window.location.search);
-  const rawId = params.get('id');
-  const carId = rawId ? Number(rawId) : null;
-
+function getFormMode(): { carId: EntityId | null; isEdit: boolean } {
+  const carId = new URLSearchParams(window.location.search).get('id');
   return {
-    carId: carId && Number.isFinite(carId) ? carId : null,
-    isEdit: carId !== null && Number.isFinite(carId),
+    carId,
+    isEdit: carId !== null,
   };
+}
+
+function sortCars(cars: CarDetails[]): CarDetails[] {
+  return cars.slice().sort((left, right) => String(right.id).localeCompare(String(left.id), 'ru'));
 }
 
 function validateForm(values: CarFormValues): string | null {
@@ -90,7 +91,7 @@ export async function initAddEditPage(): Promise<void> {
   const submitButtonText = getElement<HTMLElement>('[data-submit-label]');
   const categorySelect = getElement<HTMLSelectElement>('#categoryId');
   const { carId, isEdit } = getFormMode();
-  let currentSellerId: number | null = null;
+  let currentSellerId: EntityId | null = null;
 
   if (!form || !grid || !categorySelect) {
     return;
@@ -99,7 +100,7 @@ export async function initAddEditPage(): Promise<void> {
   try {
     const [catalogData, categories] = await Promise.all([getCatalogData(), getCategoryList()]);
     categorySelect.innerHTML = renderCategoryOptions(categories);
-    grid.innerHTML = renderCatalogCards(catalogData.cars.slice().sort((left, right) => right.id - left.id));
+    grid.innerHTML = renderCatalogCards(sortCars(catalogData.cars));
   } catch (error) {
     setAlert(feedback, error instanceof Error ? error.message : 'Не удалось загрузить данные формы.', 'danger');
   }
@@ -116,7 +117,7 @@ export async function initAddEditPage(): Promise<void> {
         price: car.price,
         mileage: car.mileage,
         fuel: car.fuel,
-        categoryId: car.categoryId,
+        categoryId: Number(car.categoryId),
         imageUrl: car.imageUrl,
         description: car.description,
         sellerName: car.seller.name,
@@ -188,7 +189,7 @@ export async function initAddEditPage(): Promise<void> {
       }
 
       const catalogData = await getCatalogData();
-      grid.innerHTML = renderCatalogCards(catalogData.cars.slice().sort((left, right) => right.id - left.id));
+      grid.innerHTML = renderCatalogCards(sortCars(catalogData.cars));
     } catch (error) {
       setAlert(feedback, error instanceof Error ? error.message : 'Не удалось сохранить объявление.', 'danger');
     } finally {

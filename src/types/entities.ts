@@ -1,11 +1,13 @@
+export type EntityId = string | number;
+
 export interface Category {
-  id: number;
+  id: EntityId;
   slug: string;
   label: string;
 }
 
 export interface Seller {
-  id: number;
+  id: EntityId;
   name: string;
   phone: string;
   email: string;
@@ -13,7 +15,7 @@ export interface Seller {
 }
 
 export interface Car {
-  id: number;
+  id: EntityId;
   brand: string;
   model: string;
   year: number;
@@ -26,8 +28,8 @@ export interface Car {
   transmission: string;
   drive: string;
   condition: string;
-  sellerId: number;
-  categoryId: number;
+  sellerId: EntityId;
+  categoryId: EntityId;
 }
 
 export interface CarDetails extends Car {
