@@ -37,6 +37,23 @@ export interface CarDetails extends Car {
   category: Category;
 }
 
+export interface CarEditorValues {
+  brand: string;
+  model: string;
+  year: string;
+  price: string;
+  mileage: string;
+  fuel: string;
+  imageUrl: string;
+  description: string;
+  engine: string;
+  transmission: string;
+  drive: string;
+  condition: string;
+  sellerId: string;
+  categoryId: string;
+}
+
 export interface CarFormValues {
   brand: string;
   model: string;
@@ -55,4 +72,34 @@ export interface CarFormValues {
   transmission: string;
   drive: string;
   condition: string;
+}
+
+export interface Purchase {
+  id: EntityId;
+  carId: EntityId;
+  customerName: string;
+  customerPhone: string;
+  paymentMethod: string;
+  createdAt: string;
+}
+
+export interface PurchaseCreatePayload {
+  carId: EntityId;
+  customerName: string;
+  customerPhone: string;
+  paymentMethod: string;
+  createdAt: string;
+}
+
+export interface Subscription {
+  id: EntityId;
+  email: string;
+  categoryId: EntityId;
+  createdAt: string;
+}
+
+export interface SubscriptionCreatePayload {
+  email: string;
+  categoryId: EntityId;
+  createdAt: string;
 }

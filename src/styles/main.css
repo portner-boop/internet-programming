@@ -1,16 +1,61 @@
 :root {
   --site-hero-start: #0f172a;
   --site-hero-end: #123f6b;
+  --site-accent: #0d6efd;
+  --site-surface: rgba(255, 255, 255, 0.86);
+  --site-border: rgba(15, 23, 42, 0.08);
 }
 
 body {
+  margin: 0;
   background:
     radial-gradient(circle at top left, rgba(13, 110, 253, 0.1), transparent 30%),
     linear-gradient(180deg, #f8fbff 0%, #edf2f7 100%);
+  color: #0f172a;
 }
 
 .site-header {
   background: linear-gradient(90deg, var(--site-hero-start), var(--site-hero-end));
+}
+
+.site-header .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header .nav-link.active {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.header-user-card {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  color: #ffffff;
+  min-width: 14rem;
+}
+
+.header-user-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.header-user-meta {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-mark {
@@ -27,9 +72,9 @@ body {
 
 .listing-image {
   width: 100%;
-  height: auto;
-  object-fit: contain;
-  max-height: 7.5rem;
+  height: 100%;
+  object-fit: cover;
+  max-height: 14rem;
 }
 
 .listing-image-detail {
@@ -41,7 +86,7 @@ body {
 }
 
 .soft-card {
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--site-border);
   box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.08);
 }
 
@@ -67,8 +112,11 @@ body {
 }
 
 .listing-media {
-  min-height: 9rem;
+  min-height: 14rem;
   background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  overflow: hidden;
 }
 
 .listing-card .card-title {
@@ -86,4 +134,111 @@ body {
 
 [data-action='delete'] {
   white-space: nowrap;
+}
+
+.spa-shell {
+  min-height: 100vh;
+}
+
+.spa-section {
+  background: var(--site-surface);
+  backdrop-filter: blur(14px);
+  border-radius: 1.5rem;
+}
+
+.hero-stat {
+  min-width: 7.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.empty-state {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(237, 242, 247, 0.94));
+  border: 1px dashed rgba(13, 110, 253, 0.25);
+}
+
+.listing-card {
+  border-radius: 1rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1.1rem 2.4rem rgba(15, 23, 42, 0.12);
+}
+
+.listing-card-active {
+  box-shadow: 0 1rem 2.2rem rgba(13, 110, 253, 0.18);
+  outline: 2px solid rgba(13, 110, 253, 0.2);
+}
+
+.details-image-wrap {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid var(--site-border);
+}
+
+.details-image {
+  width: 100%;
+  height: 100%;
+  max-height: 22rem;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-tile {
+  height: 100%;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid var(--site-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detail-label {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.seller-card {
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid var(--site-border);
+}
+
+@media (max-width: 767.98px) {
+  .hero-panel {
+    padding: 1.5rem;
+  }
+
+  .listing-media {
+    min-height: 12rem;
+  }
+
+  .header-user-card {
+    width: 100%;
+  }
 }

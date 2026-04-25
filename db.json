@@ -82,40 +82,6 @@
       "categoryId": 3
     },
     {
-      "id": "3",
-      "brand": "BMW",
-      "model": "5 Series",
-      "year": 2019,
-      "price": 3100000,
-      "mileage": 54000,
-      "fuel": "Дизель",
-      "imageUrl": "/resources/bmw-1.jpg",
-      "description": "Сбалансированный седан для города и дальних поездок.",
-      "engine": "2.0D",
-      "transmission": "Автомат",
-      "drive": "Задний",
-      "condition": "Отличное",
-      "sellerId": 2,
-      "categoryId": 1
-    },
-    {
-      "id": "0cab",
-      "brand": "фывафыв",
-      "model": "афывафы",
-      "year": 2002,
-      "price": 500,
-      "mileage": 3241234,
-      "fuel": "Бензин",
-      "categoryId": 1,
-      "imageUrl": "/resources/bmw-1.jpg",
-      "description": "asdfasdfsdafasdfasdf",
-      "engine": "asdfasdfasdf",
-      "transmission": "asdfasdf",
-      "drive": "asdfasdf",
-      "condition": "fasdfasdf",
-      "sellerId": "31a1"
-    },
-    {
       "id": "d8eb",
       "brand": "б ь бь ьб бь",
       "model": "вфыафывафыв",
@@ -140,14 +106,66 @@
       "price": 12424,
       "mileage": 1234,
       "fuel": "Бензин",
-      "categoryId": 1,
+      "categoryId": "1",
       "imageUrl": "/resources/bmw-1.jpg",
-      "description": "111111111111111111111111111",
+      "description": "11111111111111111112222222222",
       "engine": "йцукйцук",
       "transmission": "йцукйцу",
       "drive": "йцукйц",
       "condition": "йцукй",
       "sellerId": "63c9"
+    },
+    {
+      "id": "89e7",
+      "brand": "б ь бь ьб бь",
+      "model": "jbkjb",
+      "year": 2020,
+      "price": 2341234,
+      "mileage": 1234123,
+      "fuel": "Бензин",
+      "imageUrl": "/resources/bmw-1.jpg",
+      "description": "41234wqdfrqadadsfasdfasd",
+      "engine": "adfssadf",
+      "transmission": "dasfasdf",
+      "drive": "adsfasd",
+      "condition": "asdfasdf",
+      "sellerId": "1",
+      "categoryId": "1"
+    },
+    {
+      "id": "e8da",
+      "brand": "sdvxczv",
+      "model": "vzxcvzxc",
+      "year": 2020,
+      "price": 4353425,
+      "mileage": 345345,
+      "fuel": "Бензин",
+      "imageUrl": "/resources/bmw-1.jpg",
+      "description": "dfasdfasdfasdfasdfasdf",
+      "engine": "adsfasd",
+      "transmission": "fasdfa",
+      "drive": "asdfas",
+      "condition": "fasdf",
+      "sellerId": "1",
+      "categoryId": "1"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "p1",
+      "carId": "1",
+      "customerName": "Иван Петров",
+      "customerPhone": "+7 999 123 45 67",
+      "paymentMethod": "Банковская карта",
+      "createdAt": "2026-04-22T11:30:00.000Z"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "s1",
+      "email": "buyer@example.com",
+      "categoryId": "2",
+      "createdAt": "2026-04-20T09:00:00.000Z"
     }
   ]
 }
